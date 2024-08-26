@@ -91,3 +91,81 @@ Navigate back to the root directory of the project and run the following command
 truffle compile
 ```
 This will generate JSON files in the build/contracts directory, which are necessary for deployment.
+
+
+
+## Step 4: Set Up Ganache and Deploy the Contract
+
+1. Start Ganache on a separate terminal window to simulate an Ethereum blockchain locally:
+```console
+ganache-cli
+```
+Ganache will start a local blockchain, and you’ll see a list of generated addresses.
+
+
+2. In the Truffle project directory, create a migration file to deploy the contract:
+```console
+cd migrations
+nano 2_deploy_contracts.js
+```
+
+3. Add the following code to deploy the SimpleStorage contract:
+
+```console
+const SimpleStorage = artifacts.require("SimpleStorage");
+
+module.exports = function (deployer) {
+    deployer.deploy(SimpleStorage);
+};
+
+4. Deploy the contract:
+```console
+truffle migrate --reset --network development
+```
+
+## Step 5: Interact with the Smart Contract
+
+1. Open the Truffle console to interact with the contract:
+```console
+truffle console --network development
+```
+
+2. Interact with the contract using the following commands:
+```console
+// Get the deployed contract instance
+let instance = await SimpleStorage.deployed();
+
+// Set a value in the contract
+await instance.set(42);
+
+// Get the value stored in the contract
+let value = await instance.get();
+value.toString();  // Should return "42"
+```
+
+
+## Resolving issues
+
+> [!WARNING]
+> Resolving issues
+
+1. When you run truffle migrate make sure that you have set up correctly the truffle-config.js file. 
+Find the networks section in the truffle-config.js file. If it doesn’t exist, you’ll need to create it. Add the following configuration:
+```console
+module.exports = {
+  networks: {
+    development: {
+      host: "127.0.0.1",     // Localhost (default: none)
+      port: 8545,            // Standard Ethereum port (default: none)
+      network_id: "*",       // Any network (default: none)
+    },
+  },
+
+  // Other configurations can remain unchanged
+  compilers: {
+    solc: {
+      version: "0.8.0",      // Fetch exact version from solc-bin (default: truffle's version)
+    }
+  }
+};
+```
