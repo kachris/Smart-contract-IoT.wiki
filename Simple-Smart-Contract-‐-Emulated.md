@@ -55,7 +55,6 @@ nano SimpleStorage.sol
 In this case we use Solidity 0.8.13. Make sure that you use the same one on the compiler. 
 
 ```solidity
-// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.13;
 
 contract SimpleStorage {
@@ -117,6 +116,7 @@ const SimpleStorage = artifacts.require("SimpleStorage");
 module.exports = function (deployer) {
     deployer.deploy(SimpleStorage);
 };
+```
 
 4. Deploy the contract:
 ```console
