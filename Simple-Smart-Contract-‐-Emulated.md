@@ -169,3 +169,76 @@ module.exports = {
   }
 };
 ```
+
+## Step 6: Write a Node.js Script to Listen for the Event
+
+1. In the root of your project, create a new file called listen.js:
+
+```console
+vi listen.js
+```
+2. Add the following code to listen for the DataStored event:
+
+```console
+
+const Web3  = require('web3');
+const SimpleStorage = require('./build/contracts/SimpleStorage.json');
+	
+	
+async function listenForEvents() {
+    try {
+        // Connect to the local Ganache instance
+        const web3 = new Web3('ws://127.0.0.1:8545');
+
+        // Get the network ID
+        const networkId = await web3.eth.net.getId();
+        console.log(`Network ID: ${networkId}`);
+
+        // Get the deployed contract address
+        const deployedNetwork = SimpleStorage.networks[networkId];
+        if (!deployedNetwork) {
+            throw new Error("Contract not deployed on this network. Check the network ID.");
+        }
+        console.log(`Contract Address: ${deployedNetwork.address}`);
+
+        // Create a new contract instance with the ABI and address
+        const contract = new web3.eth.Contract(SimpleStorage.abi, deployedNetwork.address);
+        console.log("Contract instance created.");
+
+        // Listen for the DataStored event
+        console.log("Listening for events...");
+
+        contract.events.DataStored()
+            .on('connected', (subscriptionId) => {
+                console.log(`Event subscription connected: ${subscriptionId}`);
+            })
+            .on('data', event => {
+                console.log(`Stored data is above 50: ${event.returnValues.data}`);
+            })
+            .on('changed', changed => {
+                console.log('Event removed:', changed);
+            })
+            .on('error', error => {
+               console.error('Error:', error);
+            });
+    } catch (error) {
+        console.error("An error occurred:", error.message);
+    }
+}
+
+listenForEvents();
+```
+Save the file and exit
+
+## Step 7: Run the node.js script
+1. Install the required dependencies:
+
+```console
+npm install web3
+```
+
+2. Run the script in another terminal to start listening for the event:
+```console
+node listen.js &
+```
+
