@@ -204,7 +204,7 @@ listenForEvents();
 Save the file and exit
 
 ## Step 7: Run the node.js script
-1. Install the required dependencies:
+1. Install the required dependencies (this example works with web3 1.5.0. You may expereince errors if you use other version):
 
 ```console
 npm install web3
