@@ -210,6 +210,11 @@ Save the file and exit
 npm install web3
 ```
 
+To install a specific version you can use
+```console
+npm install web3@1.5.0
+```
+
 2. Run the script in another terminal to start listening for the event:
 ```console
 node listen.js &
