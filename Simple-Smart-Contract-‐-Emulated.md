@@ -110,7 +110,7 @@ nano 2_deploy_contracts.js
 
 3. Add the following code to deploy the SimpleStorage contract:
 
-```console
+```js
 const SimpleStorage = artifacts.require("SimpleStorage");
 
 module.exports = function (deployer) {
@@ -143,33 +143,6 @@ let value = await instance.get();
 value.toString();  // Should return "42"
 ```
 
-
-## Resolving issues
-
-> [!WARNING]
-> Resolving issues
-
-1. When you run truffle migrate make sure that you have set up correctly the truffle-config.js file. 
-Find the networks section in the truffle-config.js file. If it doesn’t exist, you’ll need to create it. Add the following configuration:
-```console
-module.exports = {
-  networks: {
-    development: {
-      host: "127.0.0.1",     // Localhost (default: none)
-      port: 8545,            // Standard Ethereum port (default: none)
-      network_id: "*",       // Any network (default: none)
-    },
-  },
-
-  // Other configurations can remain unchanged
-  compilers: {
-    solc: {
-      version: "0.8.0",      // Fetch exact version from solc-bin (default: truffle's version)
-    }
-  }
-};
-```
-
 ## Step 6: Write a Node.js Script to Listen for the Event
 
 1. In the root of your project, create a new file called listen.js:
@@ -179,7 +152,7 @@ vi listen.js
 ```
 2. Add the following code to listen for the DataStored event:
 
-```console
+```js
 
 const Web3  = require('web3');
 const SimpleStorage = require('./build/contracts/SimpleStorage.json');
@@ -240,5 +213,33 @@ npm install web3
 2. Run the script in another terminal to start listening for the event:
 ```console
 node listen.js &
+```
+
+
+
+## Resolving issues
+
+> [!WARNING]
+> Resolving issues
+
+1. When you run truffle migrate make sure that you have set up correctly the truffle-config.js file. 
+Find the networks section in the truffle-config.js file. If it doesn’t exist, you’ll need to create it. Add the following configuration:
+```console
+module.exports = {
+  networks: {
+    development: {
+      host: "127.0.0.1",     // Localhost (default: none)
+      port: 8545,            // Standard Ethereum port (default: none)
+      network_id: "*",       // Any network (default: none)
+    },
+  },
+
+  // Other configurations can remain unchanged
+  compilers: {
+    solc: {
+      version: "0.8.0",      // Fetch exact version from solc-bin (default: truffle's version)
+    }
+  }
+};
 ```
 
