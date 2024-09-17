@@ -203,6 +203,11 @@ listenForEvents();
 ```
 Save the file and exit
 
+If you face any issues like :"An error occured: Web3 is not a constructor then use the following:
+```js
+const { Web3 } = require('web3');
+```
+
 ## Step 7: Run the node.js script
 1. Install the required dependencies (this example works with web3 1.5.0. You may expereince errors if you use other version):
 
