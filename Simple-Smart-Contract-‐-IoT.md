@@ -8,7 +8,7 @@ For example if you want to turn on a LED on a Raspberry pi when the amount of th
 sudo npm install onoff
 ```
 
-### 2. Edit the smart contract as below
+### 2. Edit the listen.js code as below
 
 Use the following code to turn on the LED when the value inside the smart contract is above the specific threshold.
 This refers to the simulated truffle network. If you want to use a testnet or real Ethereum network use the guidelines in the relevant sections.
