@@ -20,12 +20,42 @@ const Web3 = require('web3');
 // GPIO setup (Pin 17 as input)
 const sensorPin = new Gpio(17, 'in');
 
+// To test it on the local Ganache network use the following:
+const SimpleStorage = require('./build/contracts/SimpleStorage.json');
 // Connect to the local Ganache instance
 const web3 = new Web3('ws://127.0.0.1:8545');
-
 // Get the network ID
 const networkId = await web3.eth.net.getId();
 console.log(`Network ID: ${networkId}`);
+const deployedNetwork = SimpleStorage.networks[networkId];
+const contract = new web3.eth.Contract(SimpleStorage.abi, deployedNetwork.address);
+// Get the first account from Ganache
+let account;
+web3.eth.getAccounts()
+  .then((accounts) => {
+    account = accounts[0];
+    console.log('Using account:', account);
+  })
+  .catch((err) => {
+    console.error('Error getting accounts:', err);
+  });
+
+
+// To test it on the testent use the following:
+const HDWalletProvider = require('@truffle/hdwallet-provider');
+// Infura Project ID and MetaMask private key
+// const infuraKey = 'YOUR_INFURA_PROJECT_ID'; // Replace with your Infura Project ID
+// const privateKey = 'YOUR_METAMASK_PRIVATE_KEY'; // Replace with your private key
+// Replace with your contract's ABI and address
+// const contractABI = [
+    // Your contract ABI here
+//];
+//const contractAddress = 'YOUR_CONTRACT_ADDRESS'; // Replace with your deployed contract address
+//const contract = new web3.eth.Contract(contractABI, contractAddress);
+// Your MetaMask account address
+//const account = provider.getAddress(0);
+// Get the first account from Ganache
+
 
 // Check if web3 is connected
 if (!web3.isConnected) {
@@ -34,6 +64,9 @@ if (!web3.isConnected) {
 } else {
     console.log("Connected to Ethereum network");
 }
+
+
+
 
 // Smart contract details
 //const contractAddress = '0xYourSmartContractAddress';  // Replace with your deployed smart contract address
